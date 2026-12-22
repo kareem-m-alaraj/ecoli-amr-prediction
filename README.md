@@ -25,7 +25,7 @@ Binary classification: given the genes and mutations found in an *E. coli* genom
 | `01_data_preparation.ipynb` | load and repair the file, filter, labels, 0/1 gene table, split | `data/cefazolin_genes.csv`, `data/cefazolin_meta.csv` |
 | `02_eda.ipynb` | class balance, gene frequency, beta-lactam gene groups, genes vs resistance (train only) | `figures/eda_*.png` |
 | `03_feature_selection.ipynb` | chi2, mutual information, L1, RF importance compared inside CV, scored with LogReg / RandomForest / MLP (train only) | `data/fs_cv_results.csv`, `data/selected_genes_cefazolin_chi2_k30.csv`, `figures/fs_f1_vs_k.png` |
-| `04_baselines_logreg.ipynb` | dummy, two hand-written rules, a searched best rule, logistic regression (plain / balanced / SMOTEN) | `data/cv_baselines_logreg.csv` |
+| `04_baselines_logreg.ipynb` | dummy (most_frequent + stratified), two hand-written rules, a searched best rule, logistic regression (plain / balanced / SMOTEN); F1, recall, precision, PR-AUC, ROC-AUC plus very major / major error rates | `data/cv_baselines_logreg.csv` |
 
 The output tables are already in `data/`, so the model notebooks can start from them directly.
 
