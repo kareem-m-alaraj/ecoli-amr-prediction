@@ -24,7 +24,7 @@ Binary classification: given the genes and mutations found in an *E. coli* genom
 |---|---|---|
 | `01_data_preparation.ipynb` | load and repair the file, filter, labels, 0/1 gene table, split | `data/cefazolin_genes.csv`, `data/cefazolin_meta.csv` |
 | `02_eda.ipynb` | class balance, gene frequency, beta-lactam gene groups, genes vs resistance (train only) | `figures/eda_*.png` |
-| `03_feature_selection.ipynb` | chi2, mutual information, L1, RF importance compared inside CV, scored with LogReg / RandomForest / MLP (train only) | `data/fs_cv_results.csv`, `data/selected_genes_cefazolin_chi2_k50.csv`, `figures/fs_f1_vs_k.png` |
+| `03_feature_selection.ipynb` | chi2, mutual information, L1, RF importance compared inside CV, scored with LogReg / RandomForest / MLP (train only) | `data/fs_cv_results.csv`, `data/selected_genes_cefazolin_chi2_k30.csv`, `figures/fs_f1_vs_k.png` |
 | `04_baselines_logreg.ipynb` | dummy, two hand-written rules, a searched best rule, logistic regression (plain / balanced / SMOTEN) | `data/cv_baselines_logreg.csv` |
 
 The output tables are already in `data/`, so the model notebooks can start from them directly.
@@ -52,4 +52,6 @@ Paths in the notebooks are relative to the repo root (`data/...`, `figures/...`)
 - One institution (professor's advice); multi-study testing is left out of this course's scope.
 - Cefazolin first; ciprofloxacin files are kept in `data/` from the earlier run.
 - Stratified holdout + stratified CV on the train part.
-- Feature selection: chi2, k = 50 (chosen from notebook 03's CV output, see the decision note there).
+- Feature selection: chi2, k = 30 (chosen from notebook 03's CV output, see the decision note there).
+  k = 50 scores the same within one sd on all three evaluators, but the k = 30 gene list is the more stable
+  one across folds (chi2 Jaccard 0.927 vs 0.818), and the list is what we interpret.
