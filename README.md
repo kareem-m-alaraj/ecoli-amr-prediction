@@ -26,8 +26,18 @@ Binary classification: given the genes and mutations found in an *E. coli* genom
 | `02_eda.ipynb` | class balance, gene frequency, beta-lactam gene groups, genes vs resistance (train only) | `figures/eda_*.png` |
 | `03_feature_selection.ipynb` | chi2, mutual information, L1, RF importance compared inside CV, scored with LogReg / RandomForest / MLP (train only) | `data/fs_cv_results.csv`, `data/selected_genes_cefazolin_chi2_k30.csv`, `figures/fs_f1_vs_k.png` |
 | `04_baselines_logreg.ipynb` | dummy (most_frequent + stratified), two hand-written rules, a searched best rule, logistic regression (plain / balanced / SMOTEN); F1, recall, precision, PR-AUC, ROC-AUC plus very major / major error rates | `data/cv_baselines_logreg.csv` |
+| `notebooks/12_drug_comparison.ipynb` | the corrected rule search vs LogReg / RandomForest / GradientBoosting across all 13 drugs with enough R and S (Walter Reed) | `data/cv_drug_comparison.csv`, `data/drug_comparison_summary.csv` |
 
 The output tables are already in `data/`, so the model notebooks can start from them directly.
+
+## Main cross-drug result
+For 13 drugs with at least 30 isolates in both classes, the best rule found by search (nested
+inside the CV folds) is compared with three models on the same folds. **No drug shows a model
+beating the searched rule by more than one sd on F1**; the largest gaps are ampicillin (0.68 sd)
+and cefazolin (0.64 sd), and the rule wins by more than one sd on trimethoprim-sulfamethoxazole.
+On very major error the model is ahead by more than one sd on ampicillin and cefazolin only.
+Six drugs are near-solved by one or two gene terms, e.g. `any(tet)` for tetracycline (F1 0.978).
+See the conclusion in `notebooks/12_drug_comparison.ipynb` for the caveats.
 
 ## Loading the data in a new notebook
 ```python
