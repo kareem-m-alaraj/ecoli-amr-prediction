@@ -1,0 +1,10 @@
+# EE418 - exact versions the committed notebook outputs were produced with.
+# Python 3.14 on WSL2 Ubuntu. See "Running locally" in README.md.
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.11.2
+imbalanced-learn==0.14.2
+numpy==2.5.5
+scipy==1.18.1
+jupyter==1.1.1
+nbconvert==7.18.0

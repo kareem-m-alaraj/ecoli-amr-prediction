@@ -19,6 +19,44 @@ Binary classification: given the genes and mutations found in an *E. coli* genom
 - `data/`: all tables (raw `isolates.csv` and everything the notebooks save).
 - `figures/`: all plots.
 
+## Running locally
+The committed outputs were produced on WSL2 Ubuntu (Python 3.14) with the versions pinned in
+`requirements.txt`. Native Windows works too. Set up a venv from the repo root:
+
+Windows (PowerShell):
+```powershell
+py -3.14 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+WSL / Linux:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Then run the notebooks **from the repo root**, in order. They resolve `data/` and `figures/`
+relative to the working directory, so running them from another folder will not find the data:
+
+```
+jupyter nbconvert --to notebook --execute --inplace 01_data_preparation.ipynb
+jupyter nbconvert --to notebook --execute --inplace 02_eda.ipynb
+jupyter nbconvert --to notebook --execute --inplace 03_feature_selection.ipynb
+jupyter nbconvert --to notebook --execute --inplace 04_baselines_logreg.ipynb
+jupyter nbconvert --to notebook --execute --inplace 12_rule_vs_model_comparison.ipynb
+```
+
+Or open them in Jupyter with `jupyter lab` and run each top to bottom.
+Notebooks 04 and 12 are the slow ones (the in-fold rule search is a few minutes per drug).
+On a small machine, cap the thread count before starting Jupyter:
+- PowerShell: `$env:OMP_NUM_THREADS=1; $env:OPENBLAS_NUM_THREADS=1; $env:MKL_NUM_THREADS=1`
+- bash: `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`
+
+On Windows, if scikit-learn fails to import with a blocked-DLL error, Smart App Control is on;
+turn it off or use WSL.
+
 ## Notebooks (run in order)
 | Notebook | What it does | Output |
 |---|---|---|
@@ -26,7 +64,7 @@ Binary classification: given the genes and mutations found in an *E. coli* genom
 | `02_eda.ipynb` | class balance, gene frequency, beta-lactam gene groups, genes vs resistance (train only) | `figures/eda_*.png` |
 | `03_feature_selection.ipynb` | chi2, mutual information, L1, RF importance compared inside CV, scored with LogReg / RandomForest / MLP (train only) | `data/fs_cv_results.csv`, `data/selected_genes_cefazolin_chi2_k30.csv`, `figures/fs_f1_vs_k.png` |
 | `04_baselines_logreg.ipynb` | dummy (most_frequent + stratified), two hand-written rules, a searched best rule, logistic regression (plain / balanced / SMOTEN); F1, recall, precision, PR-AUC, ROC-AUC plus very major / major error rates | `data/cv_baselines_logreg.csv` |
-| `notebooks/12_drug_comparison.ipynb` | the corrected rule search vs LogReg / RandomForest / GradientBoosting across all 13 drugs with enough R and S (Walter Reed) | `data/cv_drug_comparison.csv`, `data/drug_comparison_summary.csv` |
+| `12_rule_vs_model_comparison.ipynb` | screening pass: the corrected rule search vs LogReg / RandomForest / GradientBoosting (one default configuration each) across all 13 drugs with enough R and S (Walter Reed), to find where the rule baseline fails. Not the detailed model comparison: cefazolin's definitive results come from notebooks 04-07, cite those in the paper, not this notebook's cefazolin row | `data/cv_drug_comparison.csv`, `data/drug_comparison_summary.csv` |
 
 The output tables are already in `data/`, so the model notebooks can start from them directly.
 
@@ -37,7 +75,8 @@ beating the searched rule by more than one sd on F1**; the largest gaps are ampi
 and cefazolin (0.64 sd), and the rule wins by more than one sd on trimethoprim-sulfamethoxazole.
 On very major error the model is ahead by more than one sd on ampicillin and cefazolin only.
 Six drugs are near-solved by one or two gene terms, e.g. `any(tet)` for tetracycline (F1 0.978).
-See the conclusion in `notebooks/12_drug_comparison.ipynb` for the caveats.
+See the conclusion in `12_rule_vs_model_comparison.ipynb` for the caveats. This is a screening
+result with default model settings; for cefazolin, use the numbers from notebooks 04-07.
 
 ## Loading the data in a new notebook
 ```python
