@@ -1,10 +1,18 @@
-# EE418 - exact versions the committed notebook outputs were produced with.
-# Python 3.14 on WSL2 Ubuntu. See "Running locally" in README.md.
+# EE418 - the versions the project is pinned to for the canonical re-run.
+# Python 3.14 on WSL2 Ubuntu. See "How to reproduce" in README.md.
+# Run every notebook in ONE environment: the committed outputs were produced on
+# several machines, and notebooks 06 and 10 came from a newer stack
+# (pandas 3.1.2 / scikit-learn 1.10.0), which is why some gradient boosting
+# numbers moved between runs despite the fixed seed.
 pandas==2.3.3
 scikit-learn==1.7.2
 matplotlib==3.11.2
 imbalanced-learn==0.14.2
 numpy==2.5.5
 scipy==1.18.1
+xgboost==3.5.0
+# shap is only used by notebook 09; it printed no version in the committed run,
+# so it is left unpinned - pin it after the Colab re-run.
+shap
 jupyter==1.1.1
 nbconvert==7.18.0

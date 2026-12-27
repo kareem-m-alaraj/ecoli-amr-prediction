@@ -148,3 +148,14 @@ Title, authors and year were taken from the Crossref record of each DOI (checked
 
 44. **Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach.** DeLong ER, DeLong DM, Clarke-Pearson DL (1988). *Biometrics*. [doi:10.2307/2531595](https://doi.org/10.2307/2531595)  
    The DeLong test: a way to compare the ROC AUC of two models measured on the same cases.
+
+## Clinical error rates and comparing two classifiers
+
+45. **CLSI Methods Development and Standardization Working Group Best Practices for Evaluation of Antimicrobial Susceptibility Tests.** Humphries RM, Ambler J, Mitchell SL, Castanheira M, Dingle T, Hindler JA, Koeth L, Sei K, Hardy D (2018). *Journal of Clinical Microbiology*. [doi:10.1128/JCM.01934-17](https://doi.org/10.1128/JCM.01934-17)  
+   Defines the error terms we use: a very major error is a resistant isolate reported susceptible and a major error is a susceptible isolate reported resistant; acceptable rates are under 3% for each, and very major errors count as the most serious because they mean false susceptibility. (An erratum exists: [doi:10.1128/jcm.00739-23](https://doi.org/10.1128/jcm.00739-23), *J Clin Microbiol* 61(10), 2023.)
+
+46. **Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages.** McNemar Q (1947). *Psychometrika*. [doi:10.1007/BF02295996](https://doi.org/10.1007/BF02295996)  
+   The McNemar test: compares two classifiers judged on the same cases, using only the cases where they disagree.
+
+47. **The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional.** Fagerland MW, Lydersen S, Laake P (2013). *BMC Medical Research Methodology*. [doi:10.1186/1471-2288-13-91](https://doi.org/10.1186/1471-2288-13-91)  
+   Shows the exact conditional McNemar test is too conservative on small numbers of discordant pairs, and recommends the mid-p variant instead, which is what notebook 08 uses.
