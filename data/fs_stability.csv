@@ -1,0 +1,13 @@
+method,k,mean_jaccard
+chi2,20,0.9247
+mutual_info,20,0.9189
+l1_logreg,20,0.6248
+rf_importance,20,0.8541
+chi2,30,0.9265
+mutual_info,30,0.9834
+l1_logreg,30,0.5738
+rf_importance,30,0.9442
+chi2,50,0.8179
+mutual_info,50,0.8305
+l1_logreg,50,0.5857
+rf_importance,50,0.8366
