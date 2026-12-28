@@ -6,7 +6,7 @@ Team: Abdalkarim M.S. Alaraj, Hamza Hubanic, Amar Leka, Muhammed Maglic.
 ## Task
 Binary classification: given the genes and mutations found in an *E. coli* genome, is the isolate **resistant (1)** or **susceptible (0)** to cefazolin?
 
-**Short answer.** On the held-out test set, a rule found by searching ~7,900 candidate gene rules
+**Short answer.** On the held-out test set, a rule found by searching ~7,700 candidate gene rules
 inside cross-validation reaches F1 0.800 and the best model (an MLP) reaches 0.813 — a difference
 this test set cannot resolve (McNemar mid-p = 0.77). The rule makes **no false-positive calls at
 all** (precision 1.000 on 314 susceptible isolates). The models earn their place on the clinically
@@ -27,24 +27,23 @@ some false alarms. See [Main result](#main-result-held-out-test-set).
 - `figures/`: all plots.
 
 ## How to reproduce
-`requirements.txt` pins the versions the project targets (Python 3.14 on WSL2 Ubuntu or Colab).
-**Run every notebook in one environment.** The currently committed outputs were produced on
-several machines, and notebooks 06 and 10 came from a newer stack (pandas 3.1.2,
-scikit-learn 1.10.0); gradient boosting is not reproducible across scikit-learn minor versions
-even with a fixed seed, which is why a few of those numbers moved between runs.
+`requirements.txt` pins the versions every committed output was produced with.
+**The canonical run is a native Windows venv on Python 3.12.10** (Windows 11): all 12 notebooks
+were re-executed top to bottom in that one environment, so the numbers in `data/`, `figures/` and
+every notebook's stored output come from a single stack. Earlier runs were spread over several
+machines and two scikit-learn minor versions; gradient boosting and SVM hyperparameter selection
+are not reproducible across those, which is why a few numbers moved when the run was unified.
 
-Native Windows works too. Set up a venv from the repo root:
-
-Windows (PowerShell):
+Windows (PowerShell) - the canonical setup:
 ```powershell
-py -3.14 -m venv .venv
-.venv\Scripts\Activate.ps1
+py -3.12 -m venv .venv-ee418
+.venv-ee418\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-WSL / Linux:
+WSL / Linux works too, but has not been re-verified since the pinned run:
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -62,7 +61,9 @@ done
 
 Note the order: **12 runs before 11** (11 reads the summary 12 writes), and **08 runs last**
 (it reads the four cefazolin CV tables). Or open them in Jupyter with `jupyter lab` and run each
-top to bottom in that order. A full pass is roughly 3-5 hours, most of it notebooks 11, 06 and 12.
+top to bottom in that order. A full pass is roughly 2-3 hours, most of it notebooks 06, 12 and 11. On the pinned run notebook 11
+took 25 min (ampicillin 18.0, TMP-SMX 7.1, both printed by the notebook) and notebook 12's per-drug
+times sum to 39 min.
 
 In Colab, run the commented first cell of any notebook to clone the repo and install
 `imbalanced-learn`, `xgboost` and (for notebook 09) `shap`.
@@ -90,7 +91,7 @@ reads the screen summary that 12 writes.
 | 8 | `07_knn_nb.ipynb` | Muhammed | k-NN and Bernoulli naive Bayes, tuned; train-vs-validation curves | `data/cv_knn_nb.csv`, `figures/knn_nb_train_vs_validation.png` | ~10-20 min |
 | 9 | `09_interpretation.ipynb` | Amar | impurity, permutation and SHAP importance for the tree models; do the top genes match the biology | `figures/shap_summary_rf.png` | ~10-20 min |
 | 10 | `10_pca_clustering.ipynb` | Hamza | PCA and k-means on the gene profiles; do unsupervised clusters line up with resistance | `figures/pca_*.png` | ~5 min |
-| 11 | `11_other_drugs.ipynb` | Abdalkarim | ampicillin and TMP-SMX through the full tuned pipeline, to see if the cefazolin conclusion generalises | `data/cv_other_drugs.csv`, `data/error_floor_by_drug.csv`, `figures/other_drugs_f1_vme.png` | ~60-120 min |
+| 11 | `11_other_drugs.ipynb` | Abdalkarim | ampicillin and TMP-SMX through the full tuned pipeline, to see if the cefazolin conclusion generalises | `data/cv_other_drugs.csv`, `data/error_floor_by_drug.csv`, `figures/other_drugs_f1_vme.png` | ~25-30 min |
 | 12 | `08_final_test.ipynb` | Abdalkarim | **the held-out test set, opened once**: 16 pre-committed configurations, bootstrap CIs, McNemar, profile-overlap split | `data/test_results.csv`, `figures/final_test_*.png` | ~5-10 min |
 
 The output tables are already in `data/`, so a model notebook can start from them directly
@@ -175,7 +176,7 @@ Feature selection must stay **inside** the CV pipeline (see the end of notebook 
   the rule holds despite them. The test evaluation in notebook 08 is free of this asymmetry.
 - **Repeated strains.** 74.7% of test isolates share their exact gene profile with a training
   isolate, because the isolates come from one hospital over two years. A profile-grouped
-  cross-validation (notebook 06) lowers F1 by 0.010-0.036, so the stratified estimate is mildly
+  cross-validation (notebook 06) lowers F1 by 0.011-0.049, so the stratified estimate is mildly
   optimistic for a genuinely new strain and about right for the next isolate at this hospital.
   Notebook 08 splits the test set both ways.
 - **One institution.** Nothing here shows whether these rules or models transfer to another

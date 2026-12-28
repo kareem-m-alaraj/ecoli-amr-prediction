@@ -1,9 +1,12 @@
-# EE418 - the versions the project is pinned to for the canonical re-run.
-# Python 3.14 on WSL2 Ubuntu. See "How to reproduce" in README.md.
-# Run every notebook in ONE environment: the committed outputs were produced on
-# several machines, and notebooks 06 and 10 came from a newer stack
-# (pandas 3.1.2 / scikit-learn 1.10.0), which is why some gradient boosting
-# numbers moved between runs despite the fixed seed.
+# EE418 - the exact versions every committed output was produced with.
+# Canonical run: Python 3.12.10, native Windows 11 venv (.venv-ee418).
+# All 12 notebooks were re-executed top to bottom in this one environment on
+# 28 Dec 2026, so data/, figures/ and the stored notebook outputs all come from
+# the same stack. Earlier runs were spread over several machines and two
+# scikit-learn minor versions; gradient boosting and SVM hyperparameter
+# selection are not reproducible across those even with a fixed seed, which is
+# why a few numbers moved when the run was unified.
+# See "How to reproduce" in README.md.
 pandas==2.3.3
 scikit-learn==1.7.2
 matplotlib==3.11.2
@@ -11,8 +14,7 @@ imbalanced-learn==0.14.2
 numpy==2.5.5
 scipy==1.18.1
 xgboost==3.5.0
-# shap is only used by notebook 09; it printed no version in the committed run,
-# so it is left unpinned - pin it after the Colab re-run.
-shap
+# shap is only used by notebook 09, which now prints its version in cell 1.
+shap==0.54.1
 jupyter==1.1.1
 nbconvert==7.18.0
